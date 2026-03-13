@@ -1,7 +1,11 @@
+using MvcCoreN8NExample.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddTransient<N8NService>();
 
 var app = builder.Build();
 

@@ -20,6 +20,7 @@ namespace MvcCoreN8NExample.Controllers
             urlList.Add("https://www.worldguessr.com/es");
             urlList.Add("https://github.com/mmtol?tab=repositories");
             urlList.Add("https://chatgpt.com/");
+            urlList.Add("https://www.marca.com/");
             ViewData["urls"] = urlList;
             return View();
         }
@@ -27,6 +28,12 @@ namespace MvcCoreN8NExample.Controllers
         [HttpPost]
         public async Task<IActionResult> Index(string paginaWeb)
         {
+            List<string> urlList = new List<string>();
+            urlList.Add("https://www.worldguessr.com/es");
+            urlList.Add("https://github.com/mmtol?tab=repositories");
+            urlList.Add("https://chatgpt.com/");
+            urlList.Add("https://www.marca.com/");
+            ViewData["urls"] = urlList;
             Response resp = await service.Execute(paginaWeb);
             return View(resp.Imagenes);
         }

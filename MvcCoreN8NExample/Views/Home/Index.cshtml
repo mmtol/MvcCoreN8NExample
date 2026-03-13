@@ -1,8 +1,30 @@
-﻿@{
+﻿@model List<string>
+
+@{
     ViewData["Title"] = "Home Page";
+    List<string> urls = ViewData["urls"] as List<string>;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div>
+    <h1>Mi primero Servicio, oleee</h1>
+    <form method="post">
+        <label>Seleccione una web</label>
+        <select name="paginaWeb" class="form-control">
+            <option>Elige una url</option>
+            @foreach(string url in urls)
+                {
+                    <option value="@url">@url</option>
+                }
+            </select>
+            <button>A por las imagenes !!!</button>
+    </form>
+
+    @if (Model != null)
+    {
+        @foreach(string img in Model)
+        {
+            <img src=@img style="width:100px"/>
+        }
+    }
+
 </div>

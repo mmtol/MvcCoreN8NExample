@@ -1,5 +1,4 @@
 ﻿using MvcCoreN8NExample.Models;
-using Newtonsoft.Json;
 
 namespace MvcCoreN8NExample.Services
 {
@@ -16,9 +15,8 @@ namespace MvcCoreN8NExample.Services
                 {
                     PaginaWeb = web
                 };
-                var json = JsonConvert.SerializeObject(data);
                 client.BaseAddress = new Uri(urlHost);
-                var response = await client.PostAsJsonAsync(request, json);
+                var response = await client.PostAsJsonAsync(request, data);
                 //extraemos los datos de la respuesta mapeando con Response con los Tags JsonProperty
                 Response datos = await response.Content.ReadAsAsync<Response>();
                 return datos;
